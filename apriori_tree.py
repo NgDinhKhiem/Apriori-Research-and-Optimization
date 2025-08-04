@@ -16,7 +16,7 @@ class TreeNode:
 
 
 class DPSTreeApriori:
-    def export_results_to_file(self, output_dir="fp_output", filename_prefix="fp_growth_support"):
+    def export_results_to_file(self, output_dir="tree_output", filename_prefix="support"):
         os.makedirs(output_dir, exist_ok=True)
         output_file = os.path.join(output_dir, f"{filename_prefix}_{self.min_support}.csv")
 
@@ -98,7 +98,7 @@ class DPSTreeApriori:
         self.insert_tree(items[1:], node.children[first], header_table)
 
     def mine_tree(self, header_table, prefix, frequent_patterns, depth=0, pattern_counter=[0], total_estimate=None):
-        sorted_items = sorted(header_table.items(), key=lambda x: x[1][0])  # ascending support
+        sorted_items = sorted(header_table.items(), key=lambda x: x[1][0])
         indent = "  " * depth
 
         for item, (support, node) in sorted_items:
